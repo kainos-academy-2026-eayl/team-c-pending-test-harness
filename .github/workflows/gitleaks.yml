@@ -25,4 +25,5 @@ jobs:
             ghcr.io/gitleaks/gitleaks:v8.30.1 \
             git /repo --redact --exit-code 1 \
             --config=/repo/.gitleaks.toml \
+            --gitleaks-ignore-path=/repo/.gitleaksignore \
             --log-opts="-m $BASE_SHA..$HEAD_SHA"
