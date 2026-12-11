@@ -55,6 +55,7 @@ jobs:
                   API_ADDRESS=http://localhost:3000
                   PORT=3001
                   EOF
+                  echo "CSRF_SECRET=$(openssl rand -hex 32)" >> "$FRONTEND_PATH/.env"
             - name: Start database
               run: docker compose up -d --wait
             - name: Install backend dependencies and prepare database
@@ -80,7 +81,7 @@ jobs:
                   npm run dev > "$GITHUB_WORKSPACE/frontend.log" 2>&1 &
                   curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 1 --retry-max-time 60 --max-time 5 http://localhost:3001/health
             - name: Run tests
-              run: npx playwright test --workers=1
+              run: npx playwright test --workers=1 --project=chromium
             - name: Show application and database logs on failure
               if: failure()
               run: |
