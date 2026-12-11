@@ -54,6 +54,7 @@ jobs:
                   cat > "$FRONTEND_PATH/.env" <<'EOF'
                   API_ADDRESS=http://localhost:3000
                   PORT=3001
+                  CSRF_SECRET=local-test-only-csrf-secret
                   EOF
             - name: Start database
               run: docker compose up -d --wait
