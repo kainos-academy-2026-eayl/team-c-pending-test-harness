@@ -37,7 +37,7 @@ test("Login brute force", async ({ page }) => {
     const accountPage = await AccountPage.new(page);
     await accountPage.logout();
 
-    const passwordsToTry = ["password", "password1", "secret", "password9", "wrong", "passw", "secretpassword", "password123"];
+    const passwordsToTry = ["password", "password1", "secret", "password9", "wrong", "passw", "secretpassword", "password", "password1", "secret", "password9", "wrong", "passw", "secretpassword", "password123"];
     for (const password of passwordsToTry) {
         const loginPage = await LoginPage.new(page);
         await loginPage.login({
