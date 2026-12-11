@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore the test-only CSRF secret placeholder"
+regexes = [
+  '''CSRF_SECRET:\s*not-a-real-secret''',
+]
+regexTarget = "line"
