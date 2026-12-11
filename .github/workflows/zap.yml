@@ -1,4 +1,4 @@
-name: Test Harness
+name: ZAP scan
 
 on:
     workflow_dispatch:
@@ -8,7 +8,7 @@ on:
             - main
 
 jobs:
-    test:
+    zap:
         runs-on: ubuntu-latest
         timeout-minutes: 15
         env:
@@ -16,6 +16,7 @@ jobs:
             BACKEND_PATH: ./team-c-pending-backend
             FRONTEND_PATH: ./team-c-pending-frontend
             BASE_URL: http://0.0.0.0:3001
+            CSRF_SECRET: not-a-real-secret
         steps:
             - uses: actions/checkout@v7
             - name: Set up Node.js
@@ -67,8 +68,6 @@ jobs:
             - name: Install frontend dependencies
               working-directory: ./team-c-pending-frontend
               run: npm ci
-            - name: Install Playwright browser
-              run: npx playwright install --with-deps chromium
             - name: Start backend
               working-directory: ./team-c-pending-backend
               run: |
