@@ -54,6 +54,7 @@ jobs:
                   cat > "$FRONTEND_PATH/.env" <<'EOF'
                   API_ADDRESS=http://localhost:3000
                   PORT=3001
+                  CSRF_SECRET=local-test-only-csrf-secret
                   EOF
                   echo "CSRF_SECRET=$(openssl rand -hex 32)" >> "$FRONTEND_PATH/.env"
             - name: Start database
