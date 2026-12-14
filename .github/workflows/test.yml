@@ -16,7 +16,7 @@ jobs:
       BACKEND_PATH: ./team-c-pending-backend
       FRONTEND_PATH: ./team-c-pending-frontend
       BASE_URL: http://0.0.0.0:3001
-      CSRF_SECRET: not-a-real-secret
+      CSRF_SECRET: not-a-real-secret # Doesn't need CSRF because it isn't public
     steps:
       - uses: actions/checkout@v7
       - name: Set up Node.js
