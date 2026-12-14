@@ -5,11 +5,8 @@ permissions:
     issues: write
 
 on:
-    workflow_dispatch:
-    pull_request:
-    push:
-        branches:
-            - main
+    schedule:
+        - cron: "30 8 * * *"
 
 jobs:
     zap:
