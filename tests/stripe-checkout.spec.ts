@@ -15,13 +15,16 @@ test.describe("Stripe sandbox checkout", () => {
     test.beforeEach(async ({ page }) => {
         expect(productID, "Set STRIPE_E2E_PRODUCT_ID to a dedicated test product ID").toMatch(/^[1-9]\d*$/);
 
+        const email = `stripe-e2e-${productID}-${randomUUID()}@example.test`;
         const registerPage = await RegisterPage.new(page);
         await registerPage.register({
-            email: `stripe-e2e-${productID}-${randomUUID()}@example.test`,
-            password: "password123",
+            email,
+            password: "Password123!",
             firstName: "Stripe",
             lastName: "Test"
         });
+        const loginPage = await LoginPage.new(page);
+        await loginPage.login({ email, password: "Password123!" });
         await page.goto(`/products/${productID}`);
         await page.getByTestId("add-to-basket-button").click();
         await page.goto("/basket");
