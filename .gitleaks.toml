@@ -1,0 +1,14 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore test-only secret placeholders"
+condition = "AND"
+paths = [
+  '''(^|/)\.github/workflows/(test|zap)\.yml$''',
+]
+regexes = [
+  '''CSRF_SECRET:\s*not-a-real-secret''',
+  '''JWT_SECRET=asjdoiais9pioi3h1kjwj3l''',
+]
+regexTarget = "line"

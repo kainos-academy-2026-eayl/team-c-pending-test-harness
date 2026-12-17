@@ -1,18 +1,29 @@
 import test, { expect } from "@playwright/test";
 import RegisterPage from "../pages/RegisterPage";
-import ProductsPage from "../pages/ProductsPage";
 
-test("After registration the authenticated version of the main page is displayed", async ({ page }) => {
+test("Registration directs the user to sign in without creating a session", async ({ page }) => {
     const email = `john.doe.${Date.now()}@example.com`;
 
     const registerPage = await RegisterPage.new(page);
     await registerPage.register({
         email,
-        password: "password123",
+        password: "Password123!",
         firstName: "John",
         lastName: "Doe"
     });
 
-    const productPage = await ProductsPage.new(page);
-    await expect(productPage.header.profileButton).toBeVisible();
+    await expect(page).toHaveURL(/\/login\?registration=submitted/);
+    await expect(page.getByRole("status")).toContainText("If registration can be completed");
+    await expect(page.getByTestId("profile-button")).not.toBeVisible();
+
+    const duplicate = await RegisterPage.new(page);
+    await duplicate.register({
+        email,
+        password: "Different123!",
+        firstName: "Jane",
+        lastName: "Doe"
+    });
+    await expect(page).toHaveURL(/\/login\?registration=submitted/);
+    await expect(page.getByRole("status")).toContainText("If registration can be completed");
+    await expect(page.getByTestId("profile-button")).not.toBeVisible();
 });
