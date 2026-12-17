@@ -1,7 +1,7 @@
 import test, { expect } from "@playwright/test";
 import RegisterPage from "../pages/RegisterPage";
 import AccountPage from "../pages/AccountPage";
-import ProductPage from "../pages/ProductPage";
+import ProductsPage from "../pages/ProductsPage";
 import LoginPage from "../pages/LoginPage";
 
 test("After logout the unauthenticated version of the main page is displayed", async ({ page }) => {
@@ -20,6 +20,6 @@ test("After logout the unauthenticated version of the main page is displayed", a
     const accountPage = await AccountPage.new(page);
     await accountPage.logout();
 
-    const productPage = await ProductPage.new(page);
+    const productPage = await ProductsPage.new(page);
     await expect(productPage.header.profileButton).not.toBeVisible();
 });

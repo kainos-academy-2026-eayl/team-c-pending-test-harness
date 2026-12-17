@@ -26,5 +26,4 @@ test("Registration directs the user to sign in without creating a session", asyn
     await expect(page).toHaveURL(/\/login\?registration=submitted/);
     await expect(page.getByRole("status")).toContainText("If registration can be completed");
     await expect(page.getByTestId("profile-button")).not.toBeVisible();
-
 });

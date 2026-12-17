@@ -1,6 +1,6 @@
 import test, { expect } from "@playwright/test";
 import RegisterPage from "../pages/RegisterPage";
-import ProductPage from "../pages/ProductPage";
+import ProductsPage from "../pages/ProductsPage";
 import BasketPage from "../pages/BasketPage";
 import LoginPage from "../pages/LoginPage";
 
@@ -16,7 +16,7 @@ test("Add item to basket", async ({ page }) => {
 
     const loginPage = await LoginPage.new(page);
     await loginPage.login({ email, password: "Password123!" });
-    const productPage = await ProductPage.new(page);
+    const productPage = await ProductsPage.new(page);
 
     const name = await productPage.products[0].name();
     await productPage.products[0].addToBasket();
@@ -38,7 +38,7 @@ test("Basket quantity controls work", async ({ page }) => {
 
     const loginPage = await LoginPage.new(page);
     await loginPage.login({ email, password: "Password123!" });
-    const productPage = await ProductPage.new(page);
+    const productPage = await ProductsPage.new(page);
 
     const name = await productPage.products[0].name();
     await productPage.products[0].addToBasket();
